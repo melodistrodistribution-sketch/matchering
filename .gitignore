@@ -14,3 +14,10 @@ desktop.ini
 
 *.pyc
 mg_cli.py
+
+node_modules/
+.wrangler/
+.env
+.env.*
+.pythonlibs/
+__pycache__/

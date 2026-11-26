@@ -1,0 +1,46 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "matchering",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-26",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "routes": [
+    {
+      "pattern": "mastering.marketingcursor.com",
+      "custom_domain": true
+    }
+  ],
+  "containers": [
+    {
+      "class_name": "MatcheringContainer",
+      "image": "./Dockerfile",
+      "instance_type": "standard-3",
+      "max_instances": 1
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "MATCHERING_CONTAINER",
+        "class_name": "MatcheringContainer"
+      },
+      {
+        "name": "JOB_COORDINATOR",
+        "class_name": "JobCoordinator"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["MatcheringContainer", "JobCoordinator"]
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "AUDIO_BUCKET",
+      "bucket_name": "matchering-private-audio"
+    }
+  ],
+}
