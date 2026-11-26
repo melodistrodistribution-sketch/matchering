@@ -3,16 +3,21 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
+  "packageManager": "npm@10.9.2",
+  "engines": {
+    "node": "22.23.5",
+    "npm": "10.9.2"
+  },
   "scripts": {
     "deploy": "wrangler deploy",
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "^5.20261125.1",
-    "typescript": "^5.9.3",
-    "wrangler": "^4.168.0"
+    "@cloudflare/workers-types": "5.20261125.1",
+    "typescript": "5.9.3",
+    "wrangler": "4.168.0"
   },
   "dependencies": {
-    "@cloudflare/containers": "^0.3.7"
+    "@cloudflare/containers": "0.3.7"
   }
 }
